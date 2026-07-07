@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b10">
+    <meta
+      name="description"
+      content="纯 JavaScript 实现的三体问题动画，可调预设、速度、轨迹和引力。"
+    >
+    <title>Three Body Lab</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="simulation-panel" aria-label="三体模拟">
+        <canvas id="space" aria-label="三体问题动画画布"></canvas>
+        <div class="hud" aria-live="polite">
+          <div>
+            <span class="eyebrow">Three Body Lab</span>
+            <h1>三体问题试验场</h1>
+          </div>
+          <div class="metrics" id="metrics">
+            <span>Energy 0.000</span>
+            <span>Time 0.00</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="模拟控制">
+        <div class="panel-section">
+          <label class="field-label" for="preset">轨道预设</label>
+          <select id="preset">
+            <option value="figureEight">8 字稳定轨道</option>
+            <option value="lagrange">拉格朗日三角</option>
+            <option value="dance">混沌舞步</option>
+            <option value="binaryCapture">双星捕获</option>
+          </select>
+        </div>
+
+        <div class="button-row">
+          <button id="toggle" type="button">暂停</button>
+          <button id="reset" type="button">重置</button>
+          <button id="randomize" type="button">随机</button>
+        </div>
+
+        <div class="panel-section range-grid">
+          <label for="speed">
+            <span>时间倍率</span>
+            <output id="speedValue">1.00x</output>
+          </label>
+          <input id="speed" type="range" min="0.15" max="2.6" step="0.05" value="1">
+
+          <label for="gravity">
+            <span>引力强度</span>
+            <output id="gravityValue">1.00</output>
+          </label>
+          <input id="gravity" type="range" min="0.35" max="2.1" step="0.05" value="1">
+
+          <label for="trail">
+            <span>轨迹长度</span>
+            <output id="trailValue">420</output>
+          </label>
+          <input id="trail" type="range" min="80" max="900" step="20" value="420">
+        </div>
+
+        <div class="panel-section">
+          <div class="toggle-row">
+            <label>
+              <input id="showVectors" type="checkbox" checked>
+              <span>速度向量</span>
+            </label>
+            <label>
+              <input id="showCenter" type="checkbox" checked>
+              <span>质心</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="body-editor" id="bodyEditor" aria-label="天体参数"></div>
+      </aside>
+    </main>
+
+    <script src="src/app.js" defer></script>
+  </body>
+</html>
