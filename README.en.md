@@ -4,6 +4,18 @@ English · [简体中文](README.md)
 
 A dependency-free JavaScript experiment for visualizing the three-body problem. Canvas renders the simulation and Velocity Verlet integrates the dynamics. The static site can be hosted directly on Cloudflare Pages.
 
+
+## First experiment — compare two initial conditions
+
+1. Serve this folder locally with Python as shown below; open `http://127.0.0.1:8788/` and check the canvas and metrics panel appear.
+2. Keep the initial Figure-eight preset, pause it, and observe the three trails. Use **Reset** to restore its starting state.
+3. While paused, edit one body's horizontal or vertical initial velocity slightly in the body editor. Resume, keeping gravity and time scale unchanged. Compare the trajectory with a fresh reset of the original preset.
+4. Toggle the velocity vectors and center-of-mass display to interpret the scene; drag to pan and wheel to zoom.
+
+Expected: the same visual controls remain available as the trajectories change. The changed trajectory demonstrates numerical sensitivity, not proof of physical chaos or long-term stability.
+
+**If the canvas is blank:** check that `src/app.js` and `src/styles.css` were copied with the HTML, open the page through the local static server, and review the browser console. No remote assets or npm compilation are needed. Reset or choose another preset if an extreme edit makes the bodies difficult to see.
+
 ## Features
 
 - Four presets: figure-eight, Lagrange triangle, chaotic dance and binary capture.
